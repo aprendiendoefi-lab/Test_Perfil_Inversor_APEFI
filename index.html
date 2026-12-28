@@ -80,44 +80,6 @@
         .btn:hover { 
             background: #2b6cb0; 
         }
-        .action-buttons {
-            display: flex;
-            gap: 15px;
-            margin-top: 30px;
-            flex-wrap: wrap;
-        }
-        .btn-print { 
-            flex: 1;
-            background: #718096; 
-            color: white;
-            padding: 15px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 1em;
-            transition: background 0.3s;
-        }
-        .btn-print:hover { 
-            background: #4a5568; 
-        }
-        .btn-kofi { 
-            flex: 2;
-            background: #FF5E5B; 
-            color: white;
-            padding: 15px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 1.1em;
-            text-align: center;
-            text-decoration: none;
-            transition: background 0.3s;
-        }
-        .btn-kofi:hover { 
-            background: #ff4744; 
-        }
         #result-section { 
             display: none; 
             margin-top: 40px; 
@@ -159,19 +121,126 @@
             margin-bottom: 12px; 
             color: #2d3748;
         }
-        .cta-container {
-            margin-top: 40px;
-            padding: 20px;
-            background: #fff5f5;
-            border-radius: 8px;
+
+        /* Tarjetas de productos recomendados (Propio + Hotmart) */
+        .products-section {
+            margin-top: 35px;
+        }
+        .products-heading {
             text-align: center;
-            border: 1px solid #fed7d7;
+            color: #1a365d;
+            margin-bottom: 8px;
+            font-size: 1.3em;
+        }
+        .products-sub {
+            text-align: center;
+            color: #4a5568;
+            margin-top: 0;
+            margin-bottom: 22px;
+            font-size: 0.98em;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .product-card.own-card {
+            border-top: 4px solid #3182ce;
+        }
+        .product-card.hotmart-card {
+            border-top: 4px solid #FF5E5B;
+        }
+        .product-tag {
+            display: inline-block;
+            font-size: 0.78em;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+        .own-tag {
+            background: #ebf8ff;
+            color: #2b6cb0;
+        }
+        .hotmart-tag {
+            background: #fff5f5;
+            color: #c53030;
+        }
+        .product-card h4 {
+            margin: 0 0 10px 0;
+            color: #1a365d;
+            font-size: 1.12em;
+        }
+        .product-card p {
+            margin: 0 0 18px 0;
+            color: #4a5568;
+            font-size: 0.95em;
+            flex-grow: 1;
+        }
+        .btn-card {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: #ffffff;
+            padding: 13px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.98em;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .btn-card:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+        .btn-own {
+            background: #3182ce;
+        }
+        .btn-hotmart {
+            background: #FF5E5B;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        .btn-print { 
+            background: #718096; 
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.98em;
+            transition: background 0.3s;
+        }
+        .btn-print:hover { 
+            background: #4a5568; 
+        }
+        .disclaimer {
+            text-align: center;
+            color: #718096;
+            font-size: 0.82em;
+            margin-top: 25px;
         }
         .brand {
             text-align: center;
             font-weight: bold;
             color: #718096;
-            margin-top: 40px;
+            margin-top: 15px;
             font-size: 0.9em;
         }
         
@@ -179,7 +248,7 @@
         @media print {
             body { background: #fff; padding: 0; }
             .container { box-shadow: none; padding: 0; width: 100%; max-width: 100%; }
-            .btn, .action-buttons, .cta-container { display: none !important; }
+            .btn, .action-buttons, .products-section { display: none !important; }
             .question { page-break-inside: avoid; border: 1px solid #ccc; background: none; }
             #result-section { border-top: 2px solid #000; page-break-before: always; }
             .analysis { background: none; border: 1px solid #ccc; }
@@ -239,22 +308,78 @@
         
         <h3 style="color: #2d3748;">Tus próximos pasos recomendados:</h3>
         <ul class="recommendations" id="profile-recommendations"></ul>
+
+        <!-- Sección de 2 recursos recomendados según perfil -->
+        <div class="products-section" id="products-section">
+            <h3 class="products-heading">Recursos recomendados para tu perfil</h3>
+            <p class="products-sub">Elige la herramienta o guía que mejor se adapte a tu siguiente paso financiero:</p>
+            <div class="products-grid" id="products-grid"></div>
+        </div>
         
         <div class="action-buttons">
             <button onclick="window.print()" class="btn-print">🖨️ Imprimir mis resultados</button>
-            <a href="https://ko-fi.com/apefi" target="_blank" class="btn-kofi">☕ Descubre mis Herramientas Premium</a>
         </div>
 
-        <div class="cta-container">
-            <p style="margin-bottom: 10px; font-weight: bold; color: #c53030; font-size: 1.1em;">Ahora que conoces tu perfil, es momento de pasar a la acción.</p>
-            <p style="margin: 0; color: #4a5568;">He diseñado plantillas automatizadas y simuladores en Excel que te ayudarán a crear tu portafolio ideal según estos resultados y salir de deudas rápidamente. Visita mi Ko-fi para comenzar.</p>
-        </div>
-
+        <p class="disclaimer">Contenido estrictamente educativo. No constituye asesoría financiera o de inversión personalizada.</p>
         <div class="brand">Desarrollado por APEFI - Educación Financiera</div>
     </div>
 </div>
 
 <script>
+    // ==========================================
+    // CONFIGURACIÓN DE PRODUCTOS PROPIOS (APEFI)
+    // ==========================================
+    const ownProducts = {
+        conservador: {
+            tag: "Libro Recomendado APEFI",
+            title: "Ahorro e Inversión Inteligente (Ebook y Libro Impreso)",
+            desc: "Aprende a proteger tu dinero contra la inflación, construir tu fondo de emergencia y dar tus primeros pasos seguros. Disponible en formato digital e impreso en Amazon.",
+            btnText: "Ver libro en Amazon",
+            url: "https://mybook.to/EricRMathews"
+        },
+        moderado: {
+            tag: "Herramientas Oficiales APEFI",
+            title: "Plantillas y Simuladores Financieros en Excel",
+            desc: "Organiza tu presupuesto, controla tus deudas y diseña tu portafolio equilibrado con herramientas automatizadas listas para usar en tu Tienda Oficial APEFI.",
+            btnText: "Ver herramientas en Ko-fi",
+            url: "https://ko-fi.com/apefi"
+        },
+        agresivo: {
+            tag: "Libro Recomendado APEFI",
+            title: "Ahorro e Inversión Inteligente (Ebook y Libro Impreso)",
+            desc: "Refuerza la base estratégica de tu capital y combina disciplina financiera con inversión inteligente a largo plazo. Disponible en digital e impreso en Amazon.",
+            btnText: "Ver libro en Amazon",
+            url: "https://mybook.to/EricRMathews"
+        }
+    };
+
+    // ==========================================
+    // CONFIGURACIÓN DE EBOOKS RECOMENDADOS (HOTMART)
+    // ==========================================
+    const hotmartProducts = {
+        conservador: {
+            tag: "Guía Complementaria",
+            title: "Ordena tu dinero antes de que el dinero te desordene la vida",
+            desc: "Una guía práctica para tomar el control de tus finanzas personales, eliminar el desorden financiero y sentar bases sólidas antes de invertir.",
+            btnText: "Ver guía completa",
+            url: "https://go.hotmart.com/F109161009H"
+        },
+        moderado: {
+            tag: "Guía Complementaria",
+            title: "Transforma tu futuro invirtiendo en ETFs",
+            desc: "Descubre paso a paso cómo construir un portafolio diversificado con ETFs para hacer crecer tu dinero con riesgo controlado a mediano y largo plazo.",
+            btnText: "Ver guía de ETFs",
+            url: "https://go.hotmart.com/J109161079P"
+        },
+        agresivo: {
+            tag: "Guía Avanzada",
+            title: "Manual de Trading de Opciones",
+            desc: "Un sistema mecánico con reglas claras, validaciones progresivas y control estricto del riesgo para inversores activos que buscan disciplina y consistencia.",
+            btnText: "Ver manual completo",
+            url: "https://go.hotmart.com/I109234802X"
+        }
+    };
+
     document.getElementById('quiz-form').addEventListener('submit', function(e) {
         e.preventDefault();
         
@@ -265,11 +390,13 @@
             score += parseInt(value);
         }
         
+        let profileKey = "";
         let profile = "";
         let analysis = "";
         let recommendations = [];
         
         if (score >= 5 && score <= 10) {
+            profileKey = "conservador";
             profile = "Conservador";
             analysis = "Prefieres seguridad y estabilidad en tus inversiones, evitando riesgos.";
             recommendations = [
@@ -279,6 +406,7 @@
                 "Busca asesoría financiera para minimizar cualquier riesgo."
             ];
         } else if (score >= 11 && score <= 20) {
+            profileKey = "moderado";
             profile = "Moderado";
             analysis = "Estás dispuesto a asumir ciertos riesgos controlados para obtener mejores rendimientos.";
             recommendations = [
@@ -288,6 +416,7 @@
                 "Revisa tu portafolio periódicamente para ajustar tu estrategia."
             ];
         } else if (score >= 21 && score <= 25) {
+            profileKey = "agresivo";
             profile = "Agresivo";
             analysis = "Te sientes cómodo con la volatilidad y buscas maximizar tus ganancias a largo plazo.";
             recommendations = [
@@ -310,6 +439,38 @@
             li.textContent = rec;
             recList.appendChild(li);
         });
+
+        // Renderizar tarjetas de productos (Propio + Hotmart)
+        const productsGrid = document.getElementById('products-grid');
+        productsGrid.innerHTML = "";
+
+        const own = ownProducts[profileKey];
+        if (own && own.url && own.url.trim() !== "") {
+            productsGrid.innerHTML += `
+                <div class="product-card own-card">
+                    <div>
+                        <span class="product-tag own-tag">${own.tag}</span>
+                        <h4>${own.title}</h4>
+                        <p>${own.desc}</p>
+                    </div>
+                    <a href="${own.url}" target="_blank" rel="noopener noreferrer" class="btn-card btn-own">${own.btnText}</a>
+                </div>
+            `;
+        }
+
+        const hotmart = hotmartProducts[profileKey];
+        if (hotmart && hotmart.url && hotmart.url.trim() !== "") {
+            productsGrid.innerHTML += `
+                <div class="product-card hotmart-card">
+                    <div>
+                        <span class="product-tag hotmart-tag">${hotmart.tag}</span>
+                        <h4>${hotmart.title}</h4>
+                        <p>${hotmart.desc}</p>
+                    </div>
+                    <a href="${hotmart.url}" target="_blank" rel="noopener noreferrer" class="btn-card btn-hotmart">${hotmart.btnText}</a>
+                </div>
+            `;
+        }
         
         // Mostrar sección y animar
         const resultSection = document.getElementById('result-section');
